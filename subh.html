@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For Subbu ❤️</title>
+
+<style>
+body{
+    margin:0;
+    font-family: "Comic Sans MS", cursive;
+    background:#ffd6e7;
+    text-align:center;
+    overflow:hidden;
+}
+
+/* Floating hearts */
+.heart{
+    position:fixed;
+    color:#ff4d88;
+    font-size:20px;
+    animation: float 6s linear infinite;
+    pointer-events:none; /* ⭐ FIX */
+}
+
+@keyframes float{
+    0%{transform:translateY(100vh);}
+    100%{transform:translateY(-10vh);}
+}
+
+.page{
+    display:none;
+    padding-top:120px;
+}
+
+.active{
+    display:block;
+}
+
+button{
+    padding:15px 30px;
+    margin:15px;
+    font-size:18px;
+    border:none;
+    border-radius:12px;
+    cursor:pointer;
+}
+
+.yes{
+    background:#ff4d88;
+    color:white;
+}
+
+.no{
+    background:#555;
+    color:white;
+    position:relative;
+}
+</style>
+</head>
+
+<body>
+
+<!-- PAGE 1 -->
+<div id="page1" class="page active">
+    <h1>Hye Subbu babay ❤️</h1>
+    <h2>This is a little surprise for you</h2>
+    <button onclick="showPage('page2')">Lets see it</button>
+</div>
+
+<!-- PAGE 2 -->
+<div id="page2" class="page">
+    <h2>Thankyou for always being the cutest person in my life</h2>
+    <h1>Will you be my Valentine? 💖</h1>
+
+    <button id="yesBtn" class="yes">Yes</button>
+    <button id="noBtn" class="no">No</button>
+
+    <h2 id="response"></h2>
+</div>
+
+<!-- QUIZ PAGE -->
+<div id="quizPage" class="page">
+    <h1>Cute Quiz Time 💕</h1>
+    <div id="quiz"></div>
+</div>
+
+<script>
+
+/* Floating hearts */
+function createHearts(){
+    const heart=document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML="💖";
+    heart.style.left=Math.random()*100+"vw";
+    heart.style.fontSize=(Math.random()*20+15)+"px";
+    document.body.appendChild(heart);
+
+    setTimeout(()=>heart.remove(),6000);
+}
+setInterval(createHearts,500);
+
+
+/* Page switching */
+function showPage(pageId){
+    document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+    document.getElementById(pageId).classList.add("active");
+}
+
+
+/* YES NO LOGIC */
+
+let yesClicks=0;
+let noClicks=0;
+
+const yesBtn=document.getElementById("yesBtn");
+const noBtn=document.getElementById("noBtn");
+const response=document.getElementById("response");
+
+yesBtn.onclick=()=>{
+    yesClicks++;
+
+    if(yesClicks===1){
+        yesBtn.style.transform="translateX(100px)";
+    }
+    else{
+        response.innerText="I love you so much Subhartha ❤️";
+        setTimeout(showQuiz,2000);
+    }
+}
+
+noBtn.onclick=()=>{
+    noClicks++;
+
+    if(noClicks<=2){
+        const x=Math.random()*200-100;
+        const y=Math.random()*200-100;
+        noBtn.style.transform=`translate(${x}px,${y}px)`;
+    }
+    else{
+        response.innerText="Yese kese Naa bologe sweet potato 😌";
+        setTimeout(showQuiz,2000);
+    }
+}
+
+
+/* QUIZ */
+
+const questions=[
+{
+q:"Who is the cutest person?",
+options:["Me","You","Both","Sweet Potato"],
+},
+{
+q:"Best date idea?",
+options:["Movie","Long walk","Food date","Anywhere together"],
+},
+{
+q:"Who loves Aanchal the most?",
+options:["Subbu","Subbu","Subbu","Correct answer is all"],
+},
+{
+q:"Favourite couple activity?",
+options:["Talking","Laughing","Annoying each other","All of these"],
+},
+{
+q:"Final question… Do you love me?",
+options:["Yes","Obviously Yes","Infinite Yes","Always Yes"],
+}
+];
+
+function showQuiz(){
+    showPage("quizPage");
+
+    let quizHTML="";
+
+    questions.forEach(item=>{
+        quizHTML+=`<h3>${item.q}</h3>`;
+        item.options.forEach(opt=>{
+            quizHTML+=`<button onclick="alert('Aww cute choice ❤️')">${opt}</button><br>`;
+        });
+    });
+
+    document.getElementById("quiz").innerHTML=quizHTML;
+}
+
+</script>
+
+</body>
+</html>
